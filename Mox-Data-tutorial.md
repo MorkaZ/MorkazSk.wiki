@@ -119,3 +119,34 @@ on script load:
     add pair valued {_value} with key {_key} to {mox.data}
 ```
 </details>
+
+<details>
+<summary>Usage example (saving inventory)</summary>
+```
+on script load:
+    loop {inventory::*}:
+        loop pairs of {inventory::%loop-index%}:
+            set {_key} to key of pair loop-value-2
+            set {_value} to "%value of pair loop-value-2%" parsed as item
+            add pair valued {_value} with key {_key} to {inventory::%loop-index-1%}
+
+command /saveinventory:
+    trigger:
+        delete {inventory::%uuid of player%}
+        set {inventory::%uuid of player%} to new mox data with main key "%player%"
+        loop 36 times:
+            set {_slot} to (loop-number) - 1
+            add pair value (1 of slot {_slot} of player's inventory) keyed "slot.%{_slot}%" to {inventory::%uuid of player%}
+        clear player's inventory
+        send "Inventory saved." to player
+        
+command /restoreinventory:
+    trigger:
+        loop 36 times:
+            set {_slot} to (loop-number) - 1
+            set {_item} to value of pair keyed by "slot.%{_slot}%" from {inventory::%uuid of player%}
+            set slot {_slot} of player's inventory to {_item}
+        send "Inventory restored"
+```
+
+</details>
