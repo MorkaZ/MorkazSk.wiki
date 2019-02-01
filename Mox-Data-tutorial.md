@@ -147,7 +147,7 @@ command /restoreinventory:
             set {_slot} to (loop-number) - 1
             set {_item} to value of pair keyed by "slot.%{_slot}%" from {inventory::%uuid of player%}
             set slot {_slot} of player's inventory to {_item}
-        send "Inventory restored"
+        send "Inventory restored" to player
 ```
 
 </details>
