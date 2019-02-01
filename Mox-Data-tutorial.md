@@ -1,22 +1,50 @@
 # Mox Data tutorial
 ## What is Mox Data?
 `Mox Data` is a data type that can hold infinity pairs in chain specified by main key. It is created to hold all this pairs in one single data field. It can be easy transformed to and from text so it is really good choice for databases or text-based data fields like in NBT Tag.
+
+
 ### Why it is worth using?
 Imagine that you want to save all inventory slots in SQL database or in YAML. It may be problematic because all this slots will need single data field. With MoxData you will need only one data field so it will not be that problematic!
+
 
 ## How to use?
 First you have to install **MoxCore** plugin that can be downloaded from [there](https://github.com/GC2Network/MoxCore/releases).  
 Usage of `Mox Data` is really easy in practise. Just check it out! 
 
 
+<details>
+<summary>Creating <b>Mox Data</b> object</summary>
+
 ### Creating `Mox Data` object
 You can create Mox Data with main key or without, if it is not nessesary. Main key is created to label mox data's pair chain with unique key, for example player name or player id.  
+
 So let's start with creating new `Mox Data` type:  
 ```
 set {_mox.data} to new mox data with main key "%player%"
-#or:
+ # or
 set {_mox.data} to new mox data
 ```
+</details>  
+
+
+<details>
+<summary>Setting/Removing <b>Main Key</b> in <b>Mox Data</b></summary>
+
+You can define main key while creating `Mox Data`, but if you did not do this, you can set `Main Key` in `Mox Data` using this syntax:
+```
+set main key of {_mox.data} to "PlayerName"
+```
+To remove `Main Key` from `Mox Data` you have to use syntax used in example below:
+```
+remove main key from {_mox.data}
+```
+
+</details>
+
+
+
+<details>
+<summary>Adding <b>Mox Pair</b> to <b>Mox Data</b></summary>
 
 ### Adding `Mox Pair` to `Mox Data`
 Now, we can add `Mox Pair` into our new `Mox Data`:  
@@ -32,12 +60,26 @@ We can also remove multiple keys just by doing this:
 add "my-key1" and "my-key2" to {_keys::*}
 remove pairs with keys {_keys::*} from {_mox.data}
 ```
-To get values or keys in `Mox Data`, you can do this:
+</details>  
+
+<details>
+<summary>Getting <b>Keys</b>, <b>Values</b> and <b>Mox Pairs</b> from <b>Mox Data</b></summary>
+
+To get `Mox Pair` by key from `Mox Data`, you have to use this syntax: 
+```
+set {_mox.pair} to pair with key "my-key" from {_mox.data}
+```
+Getting key or value from `Mox Pair` is extremly simple:
+```
+set {_key} to key of pair {_mox.pair}
+set {_value} to value of pair {_mox.pair}
+```
+To get ALL values or keys of `Mox Data`, you can do this:
 ```
 set {_values::*} to values of {_mox.data}
 set {_keys::*} to keys of {_mox.data}
 ```
-You can also get all `Mox Pairs` from `Mox Data`:
+You can also get all `Mox Pairs` from `Mox Data` using this syntax:
 ```
 set {_mox.pairs::*} to all pairs of {_mox.data}
 ```
@@ -51,3 +93,28 @@ loop pairs of {_mox.data}:
   set {_mox.pair} to loop-value
   set {_key} to key of pair {_mox.pair}
   set {_value} value of pair {_mox.pair}
+```
+</details>
+
+
+<details>
+<summary> <i><b>IMPORTANT</b></i> > <b>Mox Data</b> in variables & Parsing <b>Mox Data</b></summary>
+
+You can transform `Mox Data` object into text just by doing:
+```
+set {_mox.data.text} to "%{_mox.data}%"
+```
+If you want to recover `Mox Data` object from text, it is also simple BUT note that values will be now text type and you will have to parse it by self because `Mox Data` is not holding object's class informations!
+```
+set {_mox.data} to {_mox.data.text} parsed as mox data
+```
+Also, same problem will happen after server restart if you saved `Mox Data` in variable.  
+Values after server restart will be **text type** so **you will have to parse values** at, for example, script load like in example below!
+```
+on script load:
+  loop pairs of {mox.data}:
+    set {_key} to key of pair loop-value
+    set {_value} to "%value of pair loop-value%" parsed as item
+    add pair valued {_value} with key {_key} to {mox.data}
+```
+</details>
