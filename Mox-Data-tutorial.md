@@ -9,6 +9,7 @@ Imagine that you want to save all inventory slots in SQL database or in YAML. It
 
 ## How to use?
 First you have to install **MoxCore** plugin that can be downloaded from [there](https://github.com/GC2Network/MoxCore/releases).  
+All actual syntaxes can be found on SkUnity or SkriptHub docs.
 Usage of `Mox Data` is really easy in practise. Just check it out! 
 
 
