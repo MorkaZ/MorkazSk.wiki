@@ -121,7 +121,8 @@ on script load:
 </details>
 
 <details>
-<summary>Usage example (saving inventory)</summary>
+<summary>Usage example (saving and restoring inventory)</summary>
+
 ```
 on script load:
     loop {inventory::*}:
