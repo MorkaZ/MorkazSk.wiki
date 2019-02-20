@@ -4,7 +4,7 @@
 
 
 ### Why it is worth using?
-Imagine that you want to save all inventory slots in SQL database or in YAML. It may be problematic because all this slots will need single data field. With MoxData you will need only one data field so it will not be that problematic!
+Imagine that you want to save all inventory slots in SQL database or in YAML. It may be problematic because all this slots will need single data field. With MoxData you will need only one data field so you will save lots of time!  
 
 
 ## How to use?
