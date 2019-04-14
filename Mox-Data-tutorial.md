@@ -25,6 +25,11 @@ set {_mox.data} to new mox data with main key "%player%"
  # or
 set {_mox.data} to new mox data
 ```
+You can also parse special text (that was `Mox Data` before) to `Mox Data` type. Same thing is possible with `Mox Pair`:
+```
+set {_mox.data} to "MainKey%:%key1%=%value1%.%key2%=%value2" parsed as moxdata
+set {_mox.pair} to "key%=%value" parsed as moxpair
+```
 </details>  
 
 
