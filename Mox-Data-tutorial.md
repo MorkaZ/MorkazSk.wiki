@@ -55,7 +55,10 @@ remove main key from {_mox.data}
 ### Adding `Mox Pair` to `Mox Data`
 Now, we can add `Mox Pair` into our new `Mox Data`:  
 ```
-add pair valued "my-text-value" with key "my-key" to {_mox.data}
+add pair (mox pair valued "my-text-value" with key "my-key") to {_mox.data}
+ # or 
+set {_mox.pair} to mox pair valued "my-text-value" with key "my-key"
+add pair {_mox.pair} to {_mox.data}
 ```
 We can remove pairs from `Mox Data` using this effect:
 ```
