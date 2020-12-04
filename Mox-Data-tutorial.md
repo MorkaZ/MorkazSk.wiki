@@ -1,16 +1,16 @@
 # Mox Data tutorial
 ## What is Mox Data?
-`Mox Data` is a data type that can hold infinity pairs in chain specified by main key. It is created to hold all this pairs in one single data field. It can be easy transformed to and from text so it is really good choice for databases or text-based data fields like in NBT Tag.
+`Mox Data` is a data type that can hold infinity pairs in chain specified by main key. It is created to hold all that pairs in one single data field. It can be easy transformed to and from text so it is really good choice for databases or text-based data fields like in NBT Tag.
 
 
 ### Why it is worth using?
-Imagine that you want to save all inventory slots in SQL database or in YAML. It may be problematic because all this slots will need single data field. With MoxData you will need only one data field so you will save lots of time!  
+Imagine that you want to save all inventory slots in SQL database or in YAML. It may be problematic because all these slots will need single data field. With MoxData you will need only one data field so you will save lots of time and performance!  
 
 
 ## How to use?
 First you have to install **MoxCore** plugin that can be downloaded from [there](https://github.com/GC2Network/MoxCore/releases).  
 All actual syntaxes can be found on SkUnity or SkriptHub docs.  
-Usage of `Mox Data` is simple. Just check it out! 
+Usage of `Mox Data` is simple. Just look! 
 
 
 <details>
@@ -36,7 +36,7 @@ set {_mox.pair} to "key%=%value" parsed as moxpair
 <details>
 <summary>Setting/Removing <b>Main Key</b> in <b>Mox Data</b></summary>
 
-You can define main key while creating `Mox Data`, but if you did not do this, you can set `Main Key` in `Mox Data` using this syntax:
+You can define main key while creating `Mox Data`, but if you did not do that, you can set `Main Key` in `Mox Data` using this syntax:
 ```
 set main key of {_mox.data} to "PlayerName"
 ```
