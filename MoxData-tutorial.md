@@ -1,5 +1,5 @@
-# Mox Data tutorial
-## What is Mox Data?
+# MoxData tutorial
+## What is MoxData?
 `Mox Data` is a data type that can hold infinity pairs in chain specified by main key. It is created to hold all that pairs in one single data field. It can be easy transformed to and from text so it is really good choice for databases or text-based data fields like in NBT Tag.
 
 
